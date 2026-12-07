@@ -1,7 +1,51 @@
 [build-system]
-requires=["setuptools>=61"]
-build-backend="setuptools.build_meta"
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name="movie-booking-system"
-version="1.0.0"
-description="Assignment starter repository"
+name = "movie-booking-system"
+version = "1.0.0"
+description = "Movie Ticket Booking System with automated acceptance testing (CSCN73010 Assignment 4)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [
+    { name = "Liv Greenwood", email = "livgreenwood6@gmail.com" },
+]
+keywords = ["movie", "ticket", "booking", "packaging", "acceptance-testing", "bdd"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Education",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "build>=1.0.0",
+    "pytest>=8.0.0",
+    "pytest-bdd>=7.0.0",
+]
+
+[project.scripts]
+movie-booking = "movie_booking.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/liz0x36/Startercode_Assignment4"
+Repository = "https://github.com/liz0x36/Startercode_Assignment4"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+addopts = "-v"
